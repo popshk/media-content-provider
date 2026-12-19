@@ -1,6 +1,6 @@
-# Схема контенту і споживання
+# Content and usage schema
 
-Підписка дає доступ до набору каналів і медіа. Фільми поза підпискою можна купити або взяти в оренду; правовласник отримує відсоток. Перегляд фіксується на рівні профілю, пристрою, геолокації і часу — цього достатньо і для продуктової аналітики, і для антифроду.
+A subscription gives access to a set of channels and media. Movies outside the subscription can be purchased or rented; the rights holder receives a percentage. Viewing is recorded at profile, device, location, and time grain, which is enough for product analytics and antifraud.
 
 ```mermaid
 flowchart TB
@@ -24,24 +24,24 @@ flowchart TB
 
     User["User<br/>user_id PK<br/>email<br/>phone"]
 
-    Rights -->|1:N володіє| Content
-    Tariff -->|N:M входить у тариф| TariffContent
-    Content -->|N:M входить у тариф| TariffContent
+    Rights -->|1:N owns| Content
+    Tariff -->|N:M included in tariff| TariffContent
+    Content -->|N:M included in tariff| TariffContent
 
-    Profile -->|1:N сесії| Viewing
-    Device -->|1:N сесії| Viewing
-    Content -->|1:N перегляди| Viewing
-    Geography -->|1:N геолокація сесії| Viewing
+    Profile -->|1:N sessions| Viewing
+    Device -->|1:N sessions| Viewing
+    Content -->|1:N views| Viewing
+    Geography -->|1:N session location| Viewing
 
-    User -->|1:N замовлення| Order
-    Profile -->|1:N замовлення| Order
-    Content -->|1:N покупка або оренда| Order
-    Rights -.->|royalty_percent від paid_amount| Order
+    User -->|1:N orders| Order
+    Profile -->|1:N orders| Order
+    Content -->|1:N purchase or rental| Order
+    Rights -.->|royalty_percent of paid_amount| Order
 ```
 
-## Аналітика на цій схемі
+## Analytics on this schema
 
-- Найзатребуваніший контент: `SUM(watch_duration_sec)` по `Content`.
-- Хто що дивиться: `Profile.age`, `Profile.gender`, `Device.device_type`, час доби з `start_ts`.
-- Покупки й оренда з правовласником: `Content_Order` → `Content` → `Rights_Holder`.
-- Антифрод: один `profile_id`, сесії що перетинаються в часі, різні `geography_id`.
+- Most demanded content: `SUM(watch_duration_sec)` by `Content`.
+- Who watches what: `Profile.age`, `Profile.gender`, `Device.device_type`, time of day from `start_ts`.
+- Purchases and rentals with the rights holder: `Content_Order` → `Content` → `Rights_Holder`.
+- Antifraud: one `profile_id`, overlapping sessions, different `geography_id` values.

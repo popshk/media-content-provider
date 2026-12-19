@@ -1,6 +1,6 @@
-# Схема підписки
+# Subscription schema
 
-Користувач оформлює тариф на строк 1, 3, 12 або 24 місяці. Підписка має історію подій: оформлення, продовження, зміна тарифу, скасування, непродовження.
+A user buys a tariff for 1, 3, 12, or 24 months. A subscription keeps event history: start, renewal, tariff change, cancellation, and non-renewal.
 
 ```mermaid
 flowchart LR
@@ -20,23 +20,23 @@ flowchart LR
 
     Event["Subscription_Event<br/>event_id PK<br/>subscription_id FK<br/>event_type<br/>event_at<br/>from_tariff_id FK<br/>to_tariff_id FK"]
 
-    User -->|1:N профілі| Profile
-    User -->|1:N до 5 активних| Device
-    User -->|1:N підписки в часі| Subscription
-    Tariff -->|1:N ціни строків| Term
-    Tariff -->|N:M контент тарифу| TariffContent
-    Subscription -->|N:1 тариф| Tariff
-    Subscription -->|1:N історія| Event
-    Subscription -->|попередня підписка| Subscription
+    User -->|1:N profiles| Profile
+    User -->|1:N up to 5 active| Device
+    User -->|1:N subscriptions over time| Subscription
+    Tariff -->|1:N term prices| Term
+    Tariff -->|N:M tariff content| TariffContent
+    Subscription -->|N:1 tariff| Tariff
+    Subscription -->|1:N history| Event
+    Subscription -->|previous subscription| Subscription
 ```
 
-## Зв'язки
+## Relationships
 
-| Від | До | Кардинальність | Зміст |
+| From | To | Cardinality | Meaning |
 | --- | --- | --- | --- |
-| User | Profile | 1:N | За замовчуванням є «Сімейний профіль», можна додати профілі членів сім'ї |
-| User | Device | 1:N | Підписку можна прив'язати максимум до 5 активних пристроїв |
-| User | Subscription | 1:N | Користувач оформлює підписки на різні строки |
-| Tariff | Tariff_Term_Price | 1:N | Один тариф має окрему ціну для 1, 3, 12, 24 місяців |
-| Tariff | Content | N:M | Набір каналів і медіа тарифу зберігається в `Tariff_Content` |
-| Subscription | Subscription_Event | 1:N | Події потрібні для аналізу переходів між тарифами і непродовження |
+| User | Profile | 1:N | A Family profile exists by default; family members can be added |
+| User | Device | 1:N | A subscription can be bound to at most 5 active devices |
+| User | Subscription | 1:N | A user can buy subscriptions for different terms |
+| Tariff | Tariff_Term_Price | 1:N | One tariff has a separate price for 1, 3, 12, and 24 months |
+| Tariff | Content | N:M | Tariff channels and media are stored in `Tariff_Content` |
+| Subscription | Subscription_Event | 1:N | Events are needed to analyze tariff changes and non-renewal |

@@ -1,6 +1,6 @@
-# Схема географії
+# Geography schema
 
-Компанія працює в Україні та інших країнах. Географія потрібна для статистики підписок, охоплення регіонів і антифроду. Демографія регіону береться з відкритих джерел і порівнюється з кількістю залучених користувачів.
+The company operates in Ukraine and other countries. Geography is needed for subscription statistics, regional coverage, and antifraud. Region demographics come from open sources and are compared with the number of acquired users.
 
 ```mermaid
 flowchart TB
@@ -20,21 +20,21 @@ flowchart TB
 
     DistPoint["Distribution_Point<br/>distribution_point_id PK<br/>geography_id FK<br/>point_name"]
 
-    Country -->|1:N регіони і міста| Geography
-    Geography -->|1:N демографічні зрізи| Demo
-    Geography -->|домашня географія| User
-    Geography -->|звичне місто профілю| Profile
-    Geography -->|геолокація перегляду| Viewing
-    Geography -->|місто магазину| Store
-    Geography -->|місто точки ваучерів| DistPoint
+    Country -->|1:N regions and cities| Geography
+    Geography -->|1:N demographic snapshots| Demo
+    Geography -->|home geography| User
+    Geography -->|profile usual city| Profile
+    Geography -->|viewing location| Viewing
+    Geography -->|store city| Store
+    Geography -->|voucher point city| DistPoint
 ```
 
-## Охоплення регіону
+## Region coverage
 
 ```mermaid
 flowchart LR
     Demo["Region_Demographics.population"]
-    Users["активні підписки регіону<br/>на початок місяця"]
+    Users["active regional subscriptions<br/>at month start"]
     Coverage["coverage_pct =<br/>active_subscription_cnt / population"]
 
     Demo --> Coverage

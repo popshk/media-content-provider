@@ -1,6 +1,6 @@
-# Схема ваучерів і магазинів ТВ
+# Voucher and TV store schema
 
-Ваучер продається за 1 грн у точці розповсюдження. Покупець залишає телефон, стать, вік і місце проживання. Після активації ваучер можна конвертувати в підписку. Окремий канал залучення — подарункова 3-місячна підписка при покупці телевізора.
+A voucher is sold for 1 UAH at a distribution point. The buyer leaves a phone number, gender, age, and place of residence. After activation the voucher can be converted into a subscription. Another acquisition channel is a gift 3-month subscription with a TV purchase.
 
 ```mermaid
 flowchart LR
@@ -16,32 +16,32 @@ flowchart LR
 
     Geography["Geography<br/>geography_id PK<br/>country_code<br/>region_name<br/>city_name"]
 
-    DistPoint -->|1:N продані ваучери| Voucher
-    Geography -->|місто точки| DistPoint
-    Geography -->|місце проживання покупця| Voucher
-    Voucher -->|активація| User
-    Voucher -->|0..1 конвертація| Subscription
-    User -->|1:N підписки| Subscription
-    Store -->|1:N подарункові підписки| Subscription
-    Geography -->|місто магазину| Store
+    DistPoint -->|1:N sold vouchers| Voucher
+    Geography -->|point city| DistPoint
+    Geography -->|buyer residence| Voucher
+    Voucher -->|activation| User
+    Voucher -->|0..1 conversion| Subscription
+    User -->|1:N subscriptions| Subscription
+    Store -->|1:N gift subscriptions| Subscription
+    Geography -->|store city| Store
 ```
 
-## Стани ваучера
+## Voucher states
 
 ```mermaid
 flowchart LR
-    Sold["sold<br/>продано за 1 грн"]
-    Activated["activated<br/>активовано, пробний місяць"]
-    Converted["converted<br/>конвертовано в підписку"]
-    Expired["expired<br/>не активовано або не конвертовано"]
+    Sold["sold<br/>sold for 1 UAH"]
+    Activated["activated<br/>activated, trial month"]
+    Converted["converted<br/>converted to subscription"]
+    Expired["expired<br/>not activated or not converted"]
 
     Sold -->|activated_at| Activated
-    Sold -->|строк минув| Expired
+    Sold -->|term expired| Expired
     Activated -->|converted_subscription_id| Converted
-    Activated -->|пробний місяць минув| Expired
+    Activated -->|trial month ended| Expired
 ```
 
-Метрики конверсії рахуються з одного рядка ваучера:
+Conversion metrics are calculated from one voucher row:
 
 - `days_sale_to_activation = activated_at - sold_at`
 - `days_activation_to_conversion = converted_at - activated_at`

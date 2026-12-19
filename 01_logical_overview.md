@@ -1,50 +1,50 @@
-# Логічна модель: огляд
+# Logical model: overview
 
-Загальна блок-схема сутностей Media Content Provider. Деталізація — в окремих файлах:
+Entity overview for Media Content Provider. Details are in separate files:
 
-- [02_subscription_schema.md](02_subscription_schema.md) — користувач, профіль, пристрій, тариф, підписка
-- [03_content_schema.md](03_content_schema.md) — контент, перегляд, покупка/оренда, правовласник
-- [04_voucher_store_schema.md](04_voucher_store_schema.md) — ваучери, точки продажу, магазини ТВ
-- [05_referral_schema.md](05_referral_schema.md) — акція «Приведи друга» і бонуси
-- [06_geography_schema.md](06_geography_schema.md) — країна, географія, демографія регіону
+- [02_subscription_schema.md](02_subscription_schema.md) — user, profile, device, tariff, subscription
+- [03_content_schema.md](03_content_schema.md) — content, viewing, purchase/rental, rights holder
+- [04_voucher_store_schema.md](04_voucher_store_schema.md) — vouchers, distribution points, TV stores
+- [05_referral_schema.md](05_referral_schema.md) — refer-a-friend and bonuses
+- [06_geography_schema.md](06_geography_schema.md) — country, geography, region demographics
 
 ```mermaid
 flowchart TB
-    subgraph Customer["Клієнт"]
-        User["User<br/>користувач підписки"]
-        Profile["Profile<br/>сімейний профіль"]
-        Device["Device<br/>пристрій, ліміт 5"]
+    subgraph Customer["Customer"]
+        User["User<br/>subscription holder"]
+        Profile["Profile<br/>family profile"]
+        Device["Device<br/>device, limit 5"]
     end
 
-    subgraph Offer["Пропозиція"]
-        Tariff["Tariff<br/>тип підписки"]
-        TariffTerm["Tariff_Term_Price<br/>строк 1/3/12/24 і ціна"]
-        Content["Content<br/>канал, фільм, шоу"]
-        Rights["Rights_Holder<br/>правовласник"]
+    subgraph Offer["Offer"]
+        Tariff["Tariff<br/>subscription type"]
+        TariffTerm["Tariff_Term_Price<br/>term 1/3/12/24 and price"]
+        Content["Content<br/>channel, movie, show"]
+        Rights["Rights_Holder<br/>rights holder"]
     end
 
-    subgraph Sales["Продажі підписки"]
-        Subscription["Subscription<br/>оформлена підписка"]
+    subgraph Sales["Subscription sales"]
+        Subscription["Subscription<br/>issued subscription"]
         SubEvent["Subscription_Event<br/>renew / upgrade / expire"]
     end
 
-    subgraph Usage["Споживання"]
-        Viewing["Viewing_Session<br/>сесія перегляду"]
-        Order["Content_Order<br/>покупка або оренда"]
+    subgraph Usage["Usage"]
+        Viewing["Viewing_Session<br/>viewing session"]
+        Order["Content_Order<br/>purchase or rental"]
     end
 
-    subgraph Acquisition["Залучення"]
-        Voucher["Voucher<br/>подарунковий ваучер"]
-        DistPoint["Distribution_Point<br/>точка продажу ваучера"]
-        Store["TV_Store<br/>магазин телевізорів"]
-        Referral["Referral<br/>приведи друга"]
-        Bonus["Bonus_Transaction<br/>50 грн / 5 грн"]
+    subgraph Acquisition["Acquisition"]
+        Voucher["Voucher<br/>gift voucher"]
+        DistPoint["Distribution_Point<br/>voucher sales point"]
+        Store["TV_Store<br/>TV store"]
+        Referral["Referral<br/>refer a friend"]
+        Bonus["Bonus_Transaction<br/>50 UAH / 5 UAH"]
     end
 
-    subgraph Geo["Географія"]
+    subgraph Geo["Geography"]
         Country["Country"]
-        Geography["Geography<br/>країна, регіон, місто"]
-        Demo["Region_Demographics<br/>відкриті дані"]
+        Geography["Geography<br/>country, region, city"]
+        Demo["Region_Demographics<br/>open data"]
     end
 
     User --> Profile
