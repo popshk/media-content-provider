@@ -44,5 +44,3 @@ Acquisition Channel values: `direct`, `voucher`, `partner_gift`, `referral`. Ref
 Watching sessions keep profile, device, geography, and time so antifraud can find overlapping views from different locations.
 
 Referral bonus: 50 UAH for a direct friend, 5 UAH for each derived friend at any hierarchy depth.
-
-The same matrix is in [media_content_provider_bus_matrix.xlsx](media_content_provider_bus_matrix.xlsx).

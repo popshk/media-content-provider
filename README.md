@@ -23,9 +23,4 @@ Bus matrix and logical star schemas for the media provider use case. GitHub rend
 - [12_watching_media_content_session.md](12_watching_media_content_session.md) — Watching Media Content Session
 - [13_geo_fraud_detection.md](13_geo_fraud_detection.md) — Geo Fraud Detection
 
-## Source files
-
-- [media_content_provider_bus_matrix.xlsx](media_content_provider_bus_matrix.xlsx)
-- [media_content_provider_star_schema.drawio](media_content_provider_star_schema.drawio)
-
 `X` in the matrix means the dimension is used by that process. Amounts are in UAH.
